@@ -1,0 +1,25 @@
+# Credenciales y variables de entorno
+**/.env
+**/.env.*
+!**/.env.example
+
+# Dependencias de Node.js
+**/node_modules/
+
+# Archivos de registro
+*.log
+npm-debug.log*
+
+# Archivos temporales
+.DS_Store
+Thumbs.db
+*.tmp
+
+# Archivos generados
+**/dist/
+**/build/
+**/coverage/
+
+# Archivos del editor
+.vscode/*
+!.vscode/extensions.json

@@ -1,0 +1,16 @@
+
+{
+  "name": "simgem-api",
+  "version": "1.0.0",
+  "description": "API central del Sistema de Gestión de Mantenimiento SIMGEM",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}
+

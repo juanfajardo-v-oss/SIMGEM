@@ -1,0 +1,15 @@
+{
+  "name": "simgem-desktop",
+  "version": "1.0.0",
+  "description": "Sistema de Gestion de Mantenimiento de vehiculos y equipos",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "author": "Juan David Fajardo Vigoya",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^40.0.0"
+  }
+}
+

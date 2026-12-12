@@ -1,0 +1,27 @@
+
+body {
+    background-color: #f4f6f9;
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    color: #17365d;
+    font-weight: bold;
+}
+
+h3 {
+    color: #17365d;
+}
+
+.card {
+    border: none;
+    border-radius: 10px;
+}
+
+.navbar {
+    background-color: #0d47a1 !important;
+}
+
+table {
+    background-color: white;
+}
