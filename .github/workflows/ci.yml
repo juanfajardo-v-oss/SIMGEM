@@ -1,0 +1,32 @@
+
+name: Integracion Continua SIMGEM
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  verificar-api:
+    name: Verificar API SIMGEM
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar codigo del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar dependencias de la API
+        working-directory: SIMGEM-API
+        run: npm ci
+
+      - name: Verificar sintaxis del servidor
+        working-directory: SIMGEM-API
+        run: node --check server.js
