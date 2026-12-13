@@ -1,8 +1,8 @@
 
- // =============================================
- // SIMGEM - API CENTRAL
- // Node.js + Express + PostgreSQL
- // =============================================
+// =============================================
+// SIMGEM - API CENTRAL
+// Node.js + Express + PostgreSQL
+// =============================================
 
 require("dotenv").config();
 
@@ -24,7 +24,14 @@ const pool = new Pool({
     port: Number(process.env.DB_PORT),
     database: process.env.DB_NAME,
     user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD
+    password: process.env.DB_PASSWORD,
+
+    // SSL para Azure; sin SSL para PostgreSQL local
+    ssl: process.env.DB_HOST === "localhost"
+        ? false
+        : {
+            rejectUnauthorized: false
+        }
 });
 
 // =============================================
@@ -135,11 +142,9 @@ app.post("/api/activos", async (req, res) => {
     }
 });
 
-
-
- // =============================================
- // MÓDULO DE TÉCNICOS
- // =============================================
+// =============================================
+// MÓDULO DE TÉCNICOS
+// =============================================
 
 // CONSULTAR TÉCNICOS
 
@@ -217,11 +222,9 @@ app.post("/api/tecnicos", async (req, res) => {
     }
 });
 
-
-
- // =============================================
- // MÓDULO DE MANTENIMIENTOS
- // =============================================
+// =============================================
+// MÓDULO DE MANTENIMIENTOS
+// =============================================
 
 // CONSULTAR MANTENIMIENTOS
 
@@ -315,12 +318,9 @@ app.post("/api/mantenimientos", async (req, res) => {
     }
 });
 
-
-
-
- // =============================================
- // MÓDULO DE ÓRDENES DE TRABAJO
- // =============================================
+// =============================================
+// MÓDULO DE ÓRDENES DE TRABAJO
+// =============================================
 
 // CONSULTAR ÓRDENES
 
@@ -421,7 +421,6 @@ app.post("/api/ordenes", async (req, res) => {
     }
 });
 
-
 // =============================================
 // ACTUALIZAR ESTADO DE UNA ORDEN
 // Y SINCRONIZAR SU MANTENIMIENTO
@@ -501,11 +500,9 @@ app.patch("/api/ordenes/:numero/estado", async (req, res) => {
     }
 });
 
-
-
- // =============================================
- // REPORTES - INDICADORES GENERALES
- // =============================================
+// =============================================
+// REPORTES - INDICADORES GENERALES
+// =============================================
 
 app.get("/api/reportes/resumen", async (req, res) => {
     try {
@@ -538,11 +535,9 @@ app.get("/api/reportes/resumen", async (req, res) => {
     }
 });
 
-
-
- // =============================================
- // REPORTES - HISTORIAL DE MANTENIMIENTOS
- // =============================================
+// =============================================
+// REPORTES - HISTORIAL DE MANTENIMIENTOS
+// =============================================
 
 app.get("/api/reportes/mantenimientos", async (req, res) => {
     try {
@@ -592,9 +587,6 @@ app.get("/api/reportes/mantenimientos", async (req, res) => {
     }
 });
 
-
-
-
 // =============================================
 // INICIAR SERVIDOR
 // =============================================
@@ -603,6 +595,6 @@ const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
     console.log(
-        `API SIMGEM ejecutándose en http://localhost:${PORT}`
+        `API SIMGEM ejecutándose en el puerto ${PORT}`
     );
 });
