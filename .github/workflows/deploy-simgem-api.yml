@@ -1,1 +1,48 @@
 
+name: Desplegar API SIMGEM en Azure
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "SIMGEM-API/**"
+      - ".github/workflows/deploy-simgem-api.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Instalar dependencias de la API
+        working-directory: SIMGEM-API
+        run: npm ci
+
+      - name: Verificar sintaxis
+        working-directory: SIMGEM-API
+        run: node --check server.js
+
+      - name: Crear paquete de despliegue
+        run: |
+          cd SIMGEM-API
+          zip -r ../simgem-api.zip . -x ".env" "node_modules/*" ".git/*"
+
+      - name: Desplegar en Azure
+        uses: Azure/webapps-deploy@v3
+        with:
+          app-name: simgem-api-jf-2026
+          package: simgem-api.zip
+
